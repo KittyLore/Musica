@@ -9,35 +9,17 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'Musica para los buenos oídos'),
     );
   }
 }
-
-
 
 class MyHomePage extends StatefulWidget {
   final String title;
@@ -50,12 +32,11 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   final AudioPlayer _audioPlayer = AudioPlayer();
 
-  // Lista de sonidos de emergencia (debes agregar los archivos en assets/audio/)
   final List<Map<String, String>> emergencySounds = [
-    {'label': 'Alerta General', 'file': 'alerta_general.mp3'},
-    {'label': 'Emergencia Médica', 'file': 'emergencia_medica.mp3'},
-    {'label': 'Incendio', 'file': 'incendio.mp3'},
-    {'label': 'Caída', 'file': 'caida.mp3'},
+    {'label': '🎭😭💔 Lloremos como señora dolida', 'file': 'Dolida.mp3'},
+    {'label': '🎸🤘🔥 ¿Alguito de Rock?', 'file': 'Rock.mp3'},
+    {'label': '💖🌹🎶 El amor en una canción', 'file': 'Amor.mp3'},
+    {'label': '🍺😱👻 ¿Polita o miedo?', 'file': 'Pola.mp3'},
   ];
 
   void _playSound(String fileName) async {
@@ -63,39 +44,57 @@ class _MyHomePageState extends State<MyHomePage> {
     await _audioPlayer.play(AssetSource('audio/$fileName'));
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text('Alertas Sonoras'),
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    backgroundColor: Colors.black, // fondo negro
+    appBar: AppBar(
+      backgroundColor: Colors.brown[900], // barra marrón oscuro
+      title: const Text(
+        'Musica para los buenos oídos',
+        style: TextStyle(color: Colors.orangeAccent),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text(
-              'Presiona un botón de emergencia:',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-              textAlign: TextAlign.center,
+    ),
+    body: Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Text(
+            'Veamos que canciones de la vieja escuela conoces:',
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              fontFamily: 'Courier', 
+              color: Colors.orangeAccent, // texto que resalta sobre negro
             ),
-            const SizedBox(height: 32),
-            ...emergencySounds.map((sound) => Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: const Size(250, 60),
-                      textStyle: const TextStyle(fontSize: 20),
-                      backgroundColor: Colors.redAccent,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 32),
+          ...emergencySounds.map((sound) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(250, 60),
+                    backgroundColor: Colors.orange[200], 
+                    foregroundColor: Colors.brown[900], 
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4), 
+                      side: const BorderSide(color: Colors.brown, width: 1), 
                     ),
-                    icon: const Icon(Icons.warning, size: 32),
-                    label: Text(sound['label']!),
-                    onPressed: () => _playSound(sound['file']!),
+                    textStyle: const TextStyle(
+                      fontSize: 18,
+                      fontFamily: 'Courier',
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                )),
-          ],
-        ),
+                  icon: const Icon(Icons.music_note, size: 28),
+                  label: Text(sound['label']!),
+                  onPressed: () => _playSound(sound['file']!),
+                ),
+              )),
+        ],
       ),
-    );
-  }
+    ),
+  );
+}
 }
